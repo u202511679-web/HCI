@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Especialista &amp; IA | VitalIA</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Inicio VitalIA">
+        <img src="assets/logo.svg" alt="Logo VitalIA" width="38" height="38" />
+        <span>VitalIA</span>
+        <span class="badge-ver">HCI · IA</span>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="index.html">1. Inicio</a></li>
+          <li><a href="segmento-usuario.html">2. Panel Paciente</a></li>
+          <li><a href="segmento-especialista.html" class="active" aria-current="page">3. Especialista &amp; IA</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="segmento-usuario.html" class="btn btn-outline btn-sm">Ver Vista Paciente</a>
+        <a href="index.html" class="btn btn-primary btn-sm">Inicio</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container banner-flex">
+      <div>
+        <div class="breadcrumb">Inicio / Segmento 2 · Panel Clínico &amp; Copilot IA</div>
+        <h1>Consola del Especialista · Dra. Sofía Paredes</h1>
+      </div>
+      <div class="status-pill" style="background: var(--ai-soft); color: var(--ai-dark); border-color: #C7D2FE;">
+        <span class="status-dot" style="background: var(--ai-accent);"></span>
+        Copilot Clínico Activo · Supervisión Humana Obligatoria
+      </div>
+    </div>
+  </section>
+
+  <main id="contenido-principal" class="dashboard-main">
+    <div class="container">
+      <!-- KPIs CLÍNICOS -->
+      <section class="kpi-grid" aria-label="Métricas clínicas del día">
+        <div class="kpi-card">
+          <div class="kpi-label">Pacientes Hoy</div>
+          <div class="kpi-value">14</div>
+          <div class="kpi-trend trend-up">8 atendidos · 6 pendientes</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Alertas Prioritarias IA</div>
+          <div class="kpi-value">2 casos</div>
+          <div class="kpi-trend trend-warn">Requieren validación clínica</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tiempo Ahorrado</div>
+          <div class="kpi-value">38 min</div>
+          <div class="kpi-trend trend-ai">En síntesis de historiales</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tasa de Aprobación HITL</div>
+          <div class="kpi-value">91%</div>
+          <div class="kpi-trend trend-up">Decisiones validadas</div>
+        </div>
+      </section>
+
+      <!-- DOS COLUMNAS: COLA PRIORIZADA + COPILOT EMERGENTE DE DECISIÓN -->
+      <div class="two-col-app">
+        <!-- COLUMNA IZQUIERDA: PACIENTES PRIORIZADOS -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Cola de Pacientes Priorizados por Riesgo</h2>
+            <select id="filtro-prioridad" aria-label="Filtrar por prioridad" style="width: auto; padding: 6px 10px; font-size: 0.84rem;">
+              <option value="todos">Todas las prioridades</option>
+              <option value="alta">Prioridad Alta</option>
+              <option value="media">Prioridad Media</option>
+              <option value="baja">Preventiva</option>
+            </select>
+          </div>
+
+          <p class="helper-text" style="margin-bottom: 14px;">
+            Haz clic en cualquier paciente para cargar su síntesis generativa y evaluar la recomendación en el Copilot Clínico.
+          </p>
+
+          <table class="patient-table" id="tabla-pacientes">
+            <thead>
+              <tr>
+                <th>Paciente</th>
+                <th>Motivo / Pre-triaje</th>
+                <th>Prioridad</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="selected-row" data-patient="p1" data-prio="alta">
+                <td><strong>Carlos Mendoza</strong><br /><span class="helper-text">48 años · 11:00 AM</span></td>
+                <td>Presión arterial elevada persistente (3 registros)</td>
+                <td><span class="tag tag-danger">Alta</span></td>
+                <td><button type="button" class="btn btn-outline btn-sm btn-ver-paciente">Analizar</button></td>
+              </tr>
+              <tr data-patient="p2" data-prio="media">
+                <td><strong>Lucía Quispe</strong><br /><span class="helper-text">34 años · 11:30 AM</span></td>
+                <td>Déficit de sueño y picos de glucosa postprandial</td>
+                <td><span class="tag tag-warning">Media</span></td>
+                <td><button type="button" class="btn btn-outline btn-sm btn-ver-paciente">Analizar</button></td>
+              </tr>
+              <tr data-patient="p3" data-prio="baja">
+                <td><strong>Camila Torres</strong><br /><span class="helper-text">26 años · 12:00 PM</span></td>
+                <td>Fatiga visual laboral y consulta de bienestar</td>
+                <td><span class="tag tag-success">Preventiva</span></td>
+                <td><button type="button" class="btn btn-outline btn-sm btn-ver-paciente">Analizar</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- COLUMNA DERECHA: COPILOT EMERGENTE HUMAN-IN-THE-LOOP -->
+        <section class="panel ai-panel" id="copilot-clinico">
+          <div class="panel-header">
+            <h2>✦ Copilot Clínico · Interfaz Emergente</h2>
+            <span class="tag tag-ai" id="estado-decision">Pendiente de validación</span>
+          </div>
+
+          <div style="margin-bottom: 12px;">
+            <span class="helper-text">Paciente seleccionado:</span>
+            <h3 id="clinico-nombre" style="color: var(--primary); font-size: 1.15rem;">Carlos Mendoza (48 años)</h3>
+          </div>
+
+          <div class="ai-response-box" style="margin-top: 8px;">
+            <strong style="font-size: 0.9rem; color: var(--ai-dark);">Síntesis Generativa de Historial</strong>
+            <p id="clinico-resumen" style="font-size: 0.9rem; margin-top: 6px; color: var(--text-main);">
+              Tendencia sostenida de presión arterial sistólica en 145 mmHg durante los últimos 7 días, asociada a bajo descanso nocturno (5.4 h promedio). Adherencia parcial al plan hiposódico.
+            </p>
+
+            <div class="confidence-bar-wrap">
+              <div class="confidence-label">
+                <span>Confianza de detección de riesgo (XAI)</span>
+                <span id="clinico-confianza-txt">95%</span>
+              </div>
+              <div class="confidence-track">
+                <div class="confidence-fill" id="clinico-confianza-bar" style="width: 95%;"></div>
+              </div>
+            </div>
+
+            <div class="xai-explain" id="clinico-factores">
+              <strong>Evidencia trazable:</strong> 3 mediciones domiciliarias sincronizadas + cuestionario de pre-triaje completado hoy a las 08:40 AM.
+            </div>
+
+            <div class="form-group" style="margin-top: 12px; margin-bottom: 8px;">
+              <label for="plan-sugerido">Borrador de Plan Sugerido por IA (editable por el especialista)</label>
+              <textarea id="plan-sugerido" rows="3">1. Solicitar mapa ambulatorio de presión arterial (MAPA) por 24h.
+2. Ajustar pauta nutricional baja en sodio y revisar medicación actual.
+3. Programar control prioritario en 7 días.</textarea>
+            </div>
+
+            <div class="hitl-actions">
+              <button type="button" id="btn-aprobar-ia" class="btn btn-primary btn-sm">✓ Aprobar y Enviar al Paciente</button>
+              <button type="button" id="btn-regenerar-ia" class="btn btn-ai btn-sm">↻ Alternativa Conservadora</button>
+              <button type="button" id="btn-descartar-ia" class="btn btn-outline btn-sm">Descartar</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <span>© 2026 VitalIA · Interfaz 3 (Segmento Especialista &amp; IA) · Estudiante: U202511679</span>
+        <span><a href="index.html">Inicio</a> · <a href="segmento-usuario.html">Panel Paciente</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

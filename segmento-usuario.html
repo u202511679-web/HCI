@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Paciente | VitalIA</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Inicio VitalIA">
+        <img src="assets/logo.svg" alt="Logo VitalIA" width="38" height="38" />
+        <span>VitalIA</span>
+        <span class="badge-ver">HCI · IA</span>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="index.html">1. Inicio</a></li>
+          <li><a href="segmento-usuario.html" class="active" aria-current="page">2. Panel Paciente</a></li>
+          <li><a href="segmento-especialista.html">3. Especialista &amp; IA</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">← Inicio</a>
+        <a href="segmento-especialista.html" class="btn btn-ai btn-sm">Cambiar a Especialista</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container banner-flex">
+      <div>
+        <div class="breadcrumb">Inicio / Segmento 1 · Panel del Paciente</div>
+        <h1>Hola, Camila · Tu Espacio de Salud Preventiva</h1>
+      </div>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Monitoreo sincronizado · Sin alertas críticas
+      </div>
+    </div>
+  </section>
+
+  <main id="contenido-principal" class="dashboard-main">
+    <div class="container">
+      <!-- KPIs DE BIENESTAR -->
+      <section class="kpi-grid" aria-label="Indicadores de bienestar">
+        <div class="kpi-card">
+          <div class="kpi-label">Índice de Bienestar</div>
+          <div class="kpi-value">92 / 100</div>
+          <div class="kpi-trend trend-up">▲ +4% esta semana</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Calidad de Sueño</div>
+          <div class="kpi-value">7.6 h</div>
+          <div class="kpi-trend trend-up">Dentro de tu meta</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Próxima Consulta</div>
+          <div class="kpi-value">12 Dic</div>
+          <div class="kpi-trend trend-ai">Nutrición · 10:30 AM</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Sugerencias IA Activas</div>
+          <div class="kpi-value">2 planes</div>
+          <div class="kpi-trend trend-warn">1 pendiente de revisar</div>
+        </div>
+      </section>
+
+      <!-- DOS COLUMNAS: RESERVA SIN FRICCIÓN + ASISTENTE EMERGENTE IA -->
+      <div class="two-col-app">
+        <!-- COLUMNA IZQUIERDA: AGENDAMIENTO Y MIS CITAS -->
+        <div class="stack-col">
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Agendar Nueva Teleorientación</h2>
+              <span class="tag tag-success">Prevención de errores activa</span>
+            </div>
+            <form id="form-cita" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="especialidad">Especialidad *</label>
+                  <select id="especialidad" required>
+                    <option value="Medicina Preventiva">Medicina Preventiva</option>
+                    <option value="Nutrición Clínica">Nutrición Clínica</option>
+                    <option value="Psicología del Bienestar">Psicología del Bienestar</option>
+                    <option value="Cardiología Preventiva">Cardiología Preventiva</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="fecha-cita">Fecha deseada *</label>
+                  <input type="date" id="fecha-cita" value="2026-12-14" required />
+                </div>
+                <div class="form-group">
+                  <label for="hora-cita">Horario disponible *</label>
+                  <select id="hora-cita" required>
+                    <option value="09:00 AM">09:00 AM (Disponible)</option>
+                    <option value="11:30 AM">11:30 AM (Disponible)</option>
+                    <option value="04:00 PM">04:00 PM (Recomendado IA)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="modalidad">Modalidad</label>
+                  <select id="modalidad">
+                    <option value="Videollamada">Videollamada</option>
+                    <option value="Presencial">Presencial</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="motivo-cita">Motivo breve (opcional)</label>
+                  <input type="text" id="motivo-cita" placeholder="Ej. Chequeo anual de rutina o consulta de hábitos" />
+                  <span class="helper-text">Podrás cancelar o reprogramar en 1 clic desde tu lista de citas.</span>
+                </div>
+              </div>
+              <div class="hitl-actions">
+                <button type="submit" class="btn btn-primary">Confirmar Reserva</button>
+                <button type="button" id="btn-deshacer" class="btn btn-outline btn-sm" style="display: none;">Deshacer última reserva</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Mis Próximas Citas</h2>
+              <span class="helper-text" id="contador-citas">2 citas programadas</span>
+            </div>
+            <div class="appt-list" id="lista-citas">
+              <div class="appt-item">
+                <div class="appt-info">
+                  <strong>Nutrición Clínica · Dra. Sofía Paredes</strong>
+                  <span>12 Dic 2026 · 10:30 AM · Videollamada</span>
+                </div>
+                <span class="tag tag-success">Confirmada</span>
+              </div>
+              <div class="appt-item">
+                <div class="appt-info">
+                  <strong>Medicina Preventiva · Dr. Mateo Vargas</strong>
+                  <span>18 Dic 2026 · 04:00 PM · Presencial</span>
+                </div>
+                <span class="tag tag-ai">Pre-triaje IA listo</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- COLUMNA DERECHA: INTERFAZ EMERGENTE DE IA PARA EL PACIENTE -->
+        <section class="panel ai-panel" id="asistente-ia">
+          <div class="panel-header">
+            <h2>✦ VitalIA Copilot · Triaje Orientativo</h2>
+            <span class="tag tag-ai">IA Emergente</span>
+          </div>
+
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px;">
+            Selecciona un síntoma o escribe cómo te sientes (principio de reconocimiento antes que recuerdo):
+          </p>
+
+          <div class="chip-group" role="group" aria-label="Consultas rápidas de síntomas">
+            <button type="button" class="chip selected" data-symptom="estres">Estrés y fatiga visual</button>
+            <button type="button" class="chip" data-symptom="sueno">Insomnio leve</button>
+            <button type="button" class="chip" data-symptom="nutricion">Plan nutricional</button>
+            <button type="button" class="chip" data-symptom="chequeo">Chequeo preventivo</button>
+          </div>
+
+          <div class="form-group">
+            <label for="input-ia-paciente">Consulta personalizada (texto o dictado simulado)</label>
+            <textarea id="input-ia-paciente" rows="2" placeholder="Describe brevemente tus síntomas o consulta...">Llevo 3 días con cansancio ocular y tensión al final de la jornada.</textarea>
+          </div>
+
+          <div class="hitl-actions" style="margin-top: 6px;">
+            <button type="button" id="btn-analizar-ia" class="btn btn-ai">Analizar con VitalIA</button>
+            <button type="button" id="btn-voz-sim" class="btn btn-outline btn-sm">🎙️ Simular entrada por voz</button>
+          </div>
+
+          <!-- TARJETA ADAPTATIVA DE RESPUESTA IA -->
+          <div class="ai-response-box" id="respuesta-ia-paciente">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;">
+              <strong id="ia-titulo" style="color: var(--primary);">Orientación: Fatiga Visual y Estrés Laboral</strong>
+              <span id="ia-prioridad" class="tag tag-warning">Prioridad Baja · Preventiva</span>
+            </div>
+            <p id="ia-detalle" style="font-size: 0.9rem; color: var(--text-main);">
+              Se recomienda aplicar la regla 20-20-20 cada hora, hidratación ocular y agendar una evaluación preventiva en Psicología del Bienestar si persiste más de 5 días.
+            </p>
+
+            <div class="confidence-bar-wrap">
+              <div class="confidence-label">
+                <span>Nivel de confianza del análisis (XAI)</span>
+                <span id="ia-confianza-txt">94%</span>
+              </div>
+              <div class="confidence-track">
+                <div class="confidence-fill" id="ia-confianza-bar" style="width: 94%;"></div>
+              </div>
+            </div>
+
+            <div class="xai-explain" id="ia-explicacion">
+              <strong>¿Por qué sugiero esto?</strong> Se detectaron patrones de fatiga prolongada sin signos de alarma aguda. Esta orientación no reemplaza un diagnóstico médico profesional.
+            </div>
+
+            <div class="hitl-actions">
+              <button type="button" id="btn-usar-cita-ia" class="btn btn-secondary btn-sm">Prellenar cita sugerida</button>
+              <a href="segmento-especialista.html" class="btn btn-outline btn-sm">Enviar resumen a Especialista →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <span>© 2026 VitalIA · Interfaz 2 (Segmento Paciente) · Estudiante: U202511679</span>
+        <span><a href="index.html">Inicio</a> · <a href="segmento-especialista.html">Panel Especialista &amp; IA</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
